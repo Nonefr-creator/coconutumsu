@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coconutumsu | Minecraft Sunucusu</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; text-align: center; padding: 50px 20px; }
+        .card { background: #1e1e1e; max-width: 520px; margin: auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h1 { color: #55ff55; margin-bottom: 10px; }
+        .ip-box { background: #2c2c2c; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; margin: 20px 0; cursor: pointer; border: 1px solid #444; word-break: break-all; }
+        .ip-box:hover { background: #383838; }
+        .btn { display: inline-block; background: #5865F2; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+        .btn:hover { background: #4752C4; }
+        #durum { color: #aaaaaa; font-size: 14px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>COCONUTUMSU</h1>
+        <p>Minecraft sunucumuza hoş geldin! Hemen IP adresini kopyala ve maceraya katıl.</p>
+        
+        <div class="ip-box" onclick="kopyala()">
+            IP: <span id="ip">Coconutumsu-U1C7.aternos.me:63208</span><br>
+            <small style="color: #aaa; font-weight: normal;">(Kopyalamak için tıkla)</small>
+        </div>
+        
+        <div id="durum">Sunucu durumu kontrol ediliyor...</div>
+        <br>
+        <a href="https://discord.gg/EYzNECqrH" target="_blank" class="btn">Discord Sunucumuza Katıl</a>
+    </div>
+
+    <script>
+        const sunucuIP = "Coconutumsu-U1C7.aternos.me:63208";
+
+        function kopyala() {
+            navigator.clipboard.writeText(sunucuIP);
+            alert("Sunucu IP adresi kopyalandı: " + sunucuIP);
+        }
+
+        // Canlı oyuncu sayısını çeken ücretsiz API
+        fetch(`https://mcsrvstat.us{sunucuIP}`)
+            .then(res => res.json())
+            .then(data => {
+                const durumDiv = document.getElementById("durum");
+                if (data.online) {
+                    durumDiv.innerHTML = `🟢 Sunucu Aktif! Çevrimiçi Oyuncu: <b>${data.players.online} / ${data.players.max}</b>`;
+                } else {
+                    durumDiv.innerHTML = "🔴 Sunucu şu anda kapalı (Aternos).";
+                }
+            })
+            .catch(() => {
+                document.getElementById("durum").innerText = "Sunucu durumu alınamadı.";
+            });
+    </script>
+</body>
+</html>
