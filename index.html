@@ -1,57 +1,99 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coconutumsu | Minecraft Sunucusu</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #121212; color: white; text-align: center; padding: 50px 20px; }
-        .card { background: #1e1e1e; max-width: 520px; margin: auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        h1 { color: #55ff55; margin-bottom: 10px; }
-        .ip-box { background: #2c2c2c; padding: 15px; border-radius: 8px; font-size: 16px; font-weight: bold; margin: 20px 0; cursor: pointer; border: 1px solid #444; word-break: break-all; }
-        .ip-box:hover { background: #383838; }
-        .btn { display: inline-block; background: #5865F2; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; margin-top: 10px; }
-        .btn:hover { background: #4752C4; }
-        #durum { color: #aaaaaa; font-size: 14px; margin-top: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coconutumsu — Minecraft Sunucusu</title>
+<style>
+:root { --bg: #0b0f17; --surface: #131926; --hover: #1a2234; --border: rgba(255,255,255,0.08); --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --dc: #5865F2; }
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.08), transparent 60%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 24px; }
+header { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+.dot { width: 10px; height: 10px; background: var(--accent); border-radius: 3px; }
+.store-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: not-allowed; display: flex; align-items: center; gap: 8px; }
+.badge { font-size: 0.7rem; background: rgba(245,158,11,0.15); color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+main { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; margin-bottom: 20px; }
+.s-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+.s-dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.s-dot.off { background: #ef4444; }
+h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.sub { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 28px; }
+.ip-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; margin-bottom: 16px; transition: 0.2s; }
+.ip-box:hover { border-color: rgba(16,185,129,0.4); background: #0e131d; }
+.ip-txt { font-family: monospace; font-size: 0.85rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag { font-size: 0.78rem; font-weight: 600; color: var(--accent); background: rgba(16,185,129,0.1); padding: 5px 10px; border-radius: 6px; flex-shrink: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn { display: flex; justify-content: center; align-items: center; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
+.btn-dc { background: var(--dc); color: #fff; }
+.btn-dc:hover { background: #4752c4; }
+.btn-sh { background: var(--hover); color: var(--muted); border: 1px solid var(--border); cursor: not-allowed; }
+footer { font-size: 0.8rem; color: #475569; text-align: center; }
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #f8fafc; border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.25s; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
 </head>
-<body>
-    <div class="card">
-        <h1>COCONUTUMSU</h1>
-        <p>Minecraft sunucumuza hoş geldin! Hemen IP adresini kopyala ve maceraya katıl.</p>
-        
-        <div class="ip-box" onclick="kopyala()">
-            IP: <span id="ip">Coconutumsu-U1C7.aternos.me:63208</span><br>
-            <small style="color: #aaa; font-weight: normal;">(Kopyalamak için tıkla)</small>
-        </div>
-        
-        <div id="durum">Sunucu durumu kontrol ediliyor...</div>
-        <br>
-        <a href="https://discord.gg/EYzNECqrH" target="_blank" class="btn">Discord Sunucumuza Katıl</a>
-    </div>
-
-    <script>
-        const sunucuIP = "Coconutumsu-U1C7.aternos.me:63208";
-
-        function kopyala() {
-            navigator.clipboard.writeText(sunucuIP);
-            alert("Sunucu IP adresi kopyalandı: " + sunucuIP);
-        }
-
-        // Canlı oyuncu sayısını çeken ücretsiz API
-        fetch(`https://mcsrvstat.us{sunucuIP}`)
-            .then(res => res.json())
-            .then(data => {
-                const durumDiv = document.getElementById("durum");
-                if (data.online) {
-                    durumDiv.innerHTML = `🟢 Sunucu Aktif! Çevrimiçi Oyuncu: <b>${data.players.online} / ${data.players.max}</b>`;
-                } else {
-                    durumDiv.innerHTML = "🔴 Sunucu şu anda kapalı (Aternos).";
-                }
-            })
-            .catch(() => {
-                document.getElementById("durum").innerText = "Sunucu durumu alınamadı.";
-            });
-    </script>
+<body oncontextmenu="return false;">
+<header>
+<div class="brand"><span class="dot"></span><span>Coconutumsu</span></div>
+<button class="store-btn" onclick="shopMsg()"><span>Mağaza</span><span class="badge">YAKINDA</span></button>
+</header>
+<main>
+<div class="pill"><span class="s-dot" id="sdot"></span><span id="stxt">Durum kontrol ediliyor...</span></div>
+<h1>Coconutumsu</h1>
+<p class="sub">Sunucu adresini tek tıkla kopyala, oyuna bağlan veya toplulukla iletişimde kalmak için Discord sunucumuza katıl.</p>
+<div class="ip-box" onclick="copyIP()">
+<span class="ip-txt">Coconutumsu-U1C7.aternos.me:63208</span>
+<span class="tag" id="ctag">Kopyala</span>
+</div>
+<div class="grid">
+<a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-dc">Discord'a Katıl</a>
+<button type="button" class="btn btn-sh" onclick="shopMsg()">Mağaza (Bakımda)</button>
+</div>
+</main>
+<footer>Coconutumsu &copy; 2026 &mdash; Mojang AB ile bağlantılı değildir.</footer>
+<div id="toast"></div>
+<script>
+const ip = "Coconutumsu-U1C7.aternos.me:63208";
+let t;
+function msg(m) {
+const el = document.getElementById("toast");
+el.textContent = m;
+el.classList.add("show");
+clearTimeout(t);
+t = setTimeout(() => el.classList.remove("show"), 2500);
+}
+function copyIP() {
+navigator.clipboard.writeText(ip).then(() => {
+document.getElementById("ctag").textContent = "Kopyalandı";
+msg("Sunucu IP adresi kopyalandı.");
+setTimeout(() => document.getElementById("ctag").textContent = "Kopyala", 2000);
+});
+}
+function shopMsg() {
+msg("Mağaza sistemi henüz aktif değil, çok yakında açılacak.");
+}
+document.addEventListener("keydown", e => {
+if (e.key === "F12" || (e.ctrlKey && e.shiftKey && "IJCijc".includes(e.key)) || (e.ctrlKey && "UuSs".includes(e.key))) {
+e.preventDefault();
+}
+});
+fetch("https://mcsrvstat.us" + ip)
+.then(r => r.json())
+.then(d => {
+const dot = document.getElementById("sdot");
+const txt = document.getElementById("stxt");
+if (d.online) {
+dot.classList.add("on");
+txt.textContent = "Çevrimiçi — " + d.players.online + " / " + d.players.max + " Oyuncu";
+} else {
+dot.classList.add("off");
+txt.textContent = "Sunucu şu anda çevrimdışı";
+}
+})
+.catch(() => document.getElementById("stxt").textContent = "Durum bilgisi alınamadı");
+</script>
 </body>
 </html>
