@@ -1,55 +1,101 @@
-const copyButton = document.getElementById("copy-ip");
+const statusText = document.getElementById("status-text");
+const statusDot = document.getElementById("status-dot");
 const toast = document.getElementById("toast");
-let toastTimeout;
+const themeToggle = document.getElementById("theme-toggle");
+const menuToggle = document.getElementById("menu-toggle");
+const siteNav = document.getElementById("site-nav");
+let toastTimer;
 
-function showMessage(message) {
+function showToast(message) {
   toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove("show"), 3000);
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2800);
 }
 
-copyButton.addEventListener("click", async () => {
-  const serverAddress = copyButton.dataset.serverIp;
-  const copyLabel = document.getElementById("ctag");
+function setTheme(theme, save = false) {
+  document.documentElement.dataset.theme = theme;
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  themeToggle.setAttribute("aria-label", `${nextTheme === "light" ? "Açık" : "Koyu"} temaya geç`);
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#101713" : "#f0f1e8";
 
-  if (!navigator.clipboard?.writeText) {
-    showMessage("Otomatik kopyalama kullanılamıyor. Sunucu adresini seçip kopyalayın.");
-    return;
-  }
+  if (!save) return;
 
   try {
-    await navigator.clipboard.writeText(serverAddress);
-    copyLabel.textContent = "Kopyalandı";
-    showMessage("Sunucu adresi panoya kopyalandı.");
-    setTimeout(() => {
-      copyLabel.textContent = "Kopyala";
-    }, 2000);
+    localStorage.setItem("coconutumsu-theme", theme);
   } catch {
-    showMessage("Kopyalama başarısız oldu. Sunucu adresini seçip kopyalayın.");
+    showToast("Tema bu ziyaret için değiştirildi; tercihin kaydedilemedi.");
   }
+}
+
+try {
+  const savedTheme = localStorage.getItem("coconutumsu-theme");
+  if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+} catch {
+  setTheme("dark");
+}
+
+themeToggle.addEventListener("click", () => {
+  const currentTheme = document.documentElement.dataset.theme;
+  setTheme(currentTheme === "dark" ? "light" : "dark", true);
 });
 
-async function updateServerStatus() {
-  const statusText = document.getElementById("stxt");
-  const statusDot = document.getElementById("sdot");
-  const serverAddress = copyButton.dataset.serverIp;
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  siteNav.classList.toggle("is-open", !isOpen);
+});
 
-  try {
-    const response = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(serverAddress)}`);
-    if (!response.ok) throw new Error(`Status API returned ${response.status}`);
+siteNav.addEventListener("click", event => {
+  if (!event.target.closest("a")) return;
+  menuToggle.setAttribute("aria-expanded", "false");
+  siteNav.classList.remove("is-open");
+});
 
-    const status = await response.json();
-    if (status.online) {
-      statusDot.classList.add("on");
-      statusText.textContent = `Çevrimiçi — ${status.players?.online ?? 0} / ${status.players?.max ?? "?"} Oyuncu`;
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+  menuToggle.setAttribute("aria-expanded", "false");
+  siteNav.classList.remove("is-open");
+  menuToggle.focus();
+});
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const text = button.dataset.copy;
+    if (!navigator.clipboard?.writeText) {
+      showToast("Kopyalama bu tarayıcıda kullanılamıyor; metni seçip kopyalayabilirsin.");
       return;
     }
 
-    statusDot.classList.add("off");
-    statusText.textContent = "Sunucu şu anda çevrimdışı";
+    try {
+      await navigator.clipboard.writeText(text);
+      if (button.id === "copy-address") {
+        const label = document.getElementById("copy-label");
+        label.textContent = "KOPYALANDI";
+        setTimeout(() => { label.textContent = "KOPYALA"; }, 1800);
+      }
+      showToast(text.startsWith("/") ? `${text} komutu kopyalandı.` : "Sunucu adresi kopyalandı.");
+    } catch {
+      showToast("Kopyalama başarısız oldu; metni seçip kopyalayabilirsin.");
+    }
+  });
+});
+
+async function updateServerStatus() {
+  const address = document.getElementById("copy-address").dataset.copy;
+  try {
+    const response = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(address)}`);
+    if (!response.ok) throw new Error(`Sunucu durumu alınamadı: ${response.status}`);
+    const server = await response.json();
+
+    statusDot.classList.toggle("is-online", Boolean(server.online));
+    statusDot.classList.toggle("is-offline", !server.online);
+    statusText.textContent = server.online
+      ? `Çevrimiçi · ${server.players?.online ?? 0}/${server.players?.max ?? "?"} oyuncu`
+      : "Sunucu şu anda çevrimdışı";
   } catch {
-    statusText.textContent = "Durum bilgisi alınamadı";
+    statusDot.classList.remove("is-online", "is-offline");
+    statusText.textContent = "Sunucu durumu şu an alınamıyor";
   }
 }
 
