@@ -57,6 +57,13 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .notice { border-left: 3px solid var(--accent); padding-left: 14px; }
 .faq { display: grid; gap: 18px; }
 .faq-item p { font-size: 0.9rem; }
+.policy-list { color: var(--muted); padding-left: 22px; margin-top: 12px; }
+.policy-list li { line-height: 1.7; margin-top: 8px; }
+.site-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.site-links a { color: var(--muted); }
+.site-links a:hover { color: var(--text); }
+.contact-actions { margin-top: 16px; }
+.inline-link { color: var(--accent); }
 footer { font-size: 0.8rem; color: #64748b; text-align: center; padding: 24px 0 8px; }
 #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #f8fafc; border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.25s; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -67,14 +74,14 @@ footer { font-size: 0.8rem; color: #64748b; text-align: center; padding: 24px 0 
 <body>
 <header>
 <div class="brand"><span class="dot"></span><span>Coconutumsu</span></div>
-<button class="store-btn" onclick="shopMsg()"><span>Mağaza</span><span class="badge">YAKINDA</span></button>
+<span class="store-btn" aria-label="Mağaza yakında açılacak"><span>Mağaza</span><span class="badge">YAKINDA</span></span>
 </header>
 <main>
 <section class="panel" aria-labelledby="page-title">
 <div class="pill"><span class="s-dot" id="sdot"></span><span id="stxt">Durum kontrol ediliyor...</span></div>
 <h1 id="page-title">Coconutumsu VanillaSMP Minecraft Sunucusu</h1>
 <p class="sub">Coconutumsu, birlikte hayatta kalmaya ve kendi dünyanı kurmaya odaklanan bir VanillaSMP Minecraft sunucusudur. Sunucuya katıl, topluluğumuzla tanış ve Shard sistemiyle macerana devam et.</p>
-<button type="button" class="ip-box" onclick="copyIP()" aria-label="Minecraft sunucu adresini kopyala">
+<button type="button" class="ip-box" id="copy-ip" data-server-ip="Coconutumsu-U1C7.aternos.me:63208" aria-label="Minecraft sunucu adresini kopyala">
 <span class="ip-txt">Coconutumsu-U1C7.aternos.me:63208</span>
 <span class="tag" id="ctag">Kopyala</span>
 </button>
@@ -120,47 +127,36 @@ footer { font-size: 0.8rem; color: #64748b; text-align: center; padding: 24px 0 
 </div>
 </div>
 </section>
+<section class="panel" id="bize-ulasin" aria-labelledby="contact-title">
+<h2 id="contact-title">Bize ulaşın</h2>
+<p>Destek almak veya sunucu yönetimine ulaşmak için <strong>Coconutumsu Discord sunucusuna</strong> katılın. Minecraft sunucusundayken oyun içi yardım için <strong>/destek</strong> komutunu da kullanabilirsiniz.</p>
+<div class="grid contact-actions">
+<a href="https://discord.gg/EYzNECqrH" target="_blank" rel="noopener noreferrer" class="btn btn-dc">Discord üzerinden ulaşın</a>
+<a href="#support-title" class="btn btn-sh">Oyun içi destek: /destek</a>
+</div>
+</section>
+<section class="panel" id="kvkk" aria-labelledby="privacy-title">
+<h2 id="privacy-title">KVKK ve gizlilik bilgilendirmesi</h2>
+<p>Bu bilgilendirme, Coconutumsu web sitesinin hangi verileri kullandığını ve neden kullandığını açıklar. Site üzerinden hesap açma, iletişim formu, bülten kaydı veya ödeme işlemi yapılmaz.</p>
+<ul class="policy-list">
+<li><strong>Sunucu durumu:</strong> Oyuncu durumunu göstermek için tarayıcınız mcsrvstat.us hizmetine istek gönderir. Bu hizmet bağlantı bilgilerinizi kendi gizlilik uygulamaları kapsamında işleyebilir.</li>
+<li><strong>IP kopyalama:</strong> Sunucu adresini kopyala düğmesine bastığınızda adres, tarayıcınızın pano özelliğiyle kopyalanır; site bu işlemle pano içeriğinizi sunucuya göndermez.</li>
+<li><strong>Discord:</strong> Discord bağlantısını açtığınızda Discord'un hizmetine yönlendirilirsiniz. Discord üzerinden paylaştığınız bilgiler Discord'un ve sunucu yönetiminin iletişim/destek süreçlerine tabidir.</li>
+<li><strong>Çerezler ve reklam:</strong> Bu sitede reklam, analiz aracı veya kullanıcı takibi amacıyla çerez kullanılmaz.</li>
+<li><strong>Saklama:</strong> Bu web sitesi bir iletişim formu almadığı için site üzerinden bize gönderilen bir başvuru veya mesaj kaydedilmez. Minecraft sunucusu ve Discord kendi hizmetleri kapsamında ayrı teknik kayıtlar tutabilir.</li>
+<li><strong>Başvuru ve sorular:</strong> Bu bilgilendirmeyle veya kişisel verilerinizle ilgili sorularınız için Coconutumsu Discord sunucusundan yönetime ulaşabilirsiniz.</li>
+</ul>
+<p class="contact-actions">Kişisel verilerinizle veya bu bilgilendirmeyle ilgili sorular için <a class="inline-link" href="https://discord.gg/EYzNECqrH" target="_blank" rel="noopener noreferrer">Coconutumsu sunucu yönetimine Discord üzerinden</a> ulaşabilirsiniz.</p>
+</section>
 </main>
-<footer>Coconutumsu &copy; 2026 &mdash; Bu sunucu Mojang AB veya Microsoft tarafından işletilmemekte ya da desteklenmemektedir.</footer>
-<div id="toast"></div>
-<script>
-const ip = "Coconutumsu-U1C7.aternos.me:63208";
-let t;
-function msg(m) {
-const el = document.getElementById("toast");
-el.textContent = m;
-el.classList.add("show");
-clearTimeout(t);
-t = setTimeout(() => el.classList.remove("show"), 2500);
-}
-function copyIP() {
-if (!navigator.clipboard?.writeText) {
-msg("Otomatik kopyalama kullanılamıyor. Sunucu adresini seçip kopyalayabilirsiniz.");
-return;
-}
-navigator.clipboard.writeText(ip).then(() => {
-document.getElementById("ctag").textContent = "Kopyalandı";
-msg("Sunucu IP adresi kopyalandı.");
-setTimeout(() => document.getElementById("ctag").textContent = "Kopyala", 2000);
-}).catch(() => msg("Kopyalama başarısız oldu. Sunucu adresini seçip kopyalayabilirsiniz."));
-}
-function shopMsg() {
-msg("Mağaza sistemi henüz aktif değil, çok yakında açılacak.");
-}
-fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(ip))
-.then(r => r.json())
-.then(d => {
-const dot = document.getElementById("sdot");
-const txt = document.getElementById("stxt");
-if (d.online) {
-dot.classList.add("on");
-txt.textContent = "Çevrimiçi — " + (d.players?.online ?? 0) + " / " + (d.players?.max ?? "?") + " Oyuncu";
-} else {
-dot.classList.add("off");
-txt.textContent = "Sunucu şu anda çevrimdışı";
-}
-})
-.catch(() => document.getElementById("stxt").textContent = "Durum bilgisi alınamadı");
-</script>
+<footer>
+<nav class="site-links" aria-label="Site bağlantıları">
+<a href="#bize-ulasin">Bize ulaşın</a>
+<a href="#kvkk">KVKK ve gizlilik</a>
+</nav>
+<p>Coconutumsu &copy; 2026 &mdash; Bu sunucu Mojang AB veya Microsoft tarafından işletilmemekte ya da desteklenmemektedir.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
