@@ -4,58 +4,124 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="KxGeZssO_6NTRYKMSN4bjaIdTIR-Tm-vbsEVMFxAwN8" />
-<meta name="description" content="Coconutumsu Minecraft sunucusu resmi web sitesi. Sunucu IP adresi, canlı oyuncu durumu ve Discord topluluğu.">
-<title>Coconutumsu — Minecraft Sunucusu</title>
+<meta name="description" content="Coconutumsu VanillaSMP Minecraft sunucusunu keşfet. Sunucuya katıl, AFK kalarak Shard kazan, oyun içinde /destek komutuyla yardım al ve topluluğumuza katıl.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coconutumsu — VanillaSMP Minecraft Sunucusu">
+<meta property="og:description" content="Coconutumsu VanillaSMP topluluğuna katıl: AFK kalarak Shard kazan, oyun içinde destek al ve macerana başla.">
+<meta property="og:locale" content="tr_TR">
+<title>Coconutumsu VanillaSMP | Minecraft Sunucusu</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Coconutumsu",
+  "description": "Coconutumsu, AFK Shard sistemi ve oyun içi destek sunan bir VanillaSMP Minecraft sunucusudur.",
+  "inLanguage": "tr-TR"
+}
+</script>
 <style>
 :root { --bg: #0b0f17; --surface: #131926; --hover: #1a2234; --border: rgba(255,255,255,0.08); --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --dc: #5865F2; }
-* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.08), transparent 60%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 24px; }
-header { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); background-image: radial-gradient(circle at 50% 0%, rgba(16,185,129,0.08), transparent 60%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px; }
+header, main, footer { width: 100%; max-width: 760px; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 24px; }
 .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
 .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 3px; }
 .store-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: not-allowed; display: flex; align-items: center; gap: 8px; }
 .badge { font-size: 0.7rem; background: rgba(245,158,11,0.15); color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
-main { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+main { display: grid; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
 .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; margin-bottom: 20px; }
 .s-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
 .s-dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 .s-dot.off { background: #ef4444; }
-h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
-.sub { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 28px; }
-.ip-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; margin-bottom: 16px; transition: 0.2s; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+h2 { font-size: 1.35rem; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 6px; }
+.sub, .panel p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+.sub { margin-bottom: 24px; }
+.ip-box { width: 100%; text-align: left; font-family: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; margin-bottom: 16px; transition: 0.2s; }
 .ip-box:hover { border-color: rgba(16,185,129,0.4); background: #0e131d; }
 .ip-txt { font-family: monospace; font-size: 0.85rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag { font-size: 0.78rem; font-weight: 600; color: var(--accent); background: rgba(16,185,129,0.1); padding: 5px 10px; border-radius: 6px; flex-shrink: 0; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .btn { display: flex; justify-content: center; align-items: center; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
 .btn-dc { background: var(--dc); color: #fff; }
 .btn-dc:hover { background: #4752c4; }
-.btn-sh { background: var(--hover); color: var(--muted); border: 1px solid var(--border); cursor: not-allowed; }
-footer { font-size: 0.8rem; color: #475569; text-align: center; }
+.btn-sh { background: var(--hover); color: var(--text); border: 1px solid var(--border); }
+.btn-sh:hover { border-color: rgba(16,185,129,0.4); }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.feature { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.feature p { font-size: 0.88rem; }
+.notice { border-left: 3px solid var(--accent); padding-left: 14px; }
+.faq { display: grid; gap: 18px; }
+.faq-item p { font-size: 0.9rem; }
+footer { font-size: 0.8rem; color: #64748b; text-align: center; padding: 24px 0 8px; }
 #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #f8fafc; border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.25s; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { body { padding: 16px; } .panel { padding: 24px 20px; } .feature-grid { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 <header>
 <div class="brand"><span class="dot"></span><span>Coconutumsu</span></div>
 <button class="store-btn" onclick="shopMsg()"><span>Mağaza</span><span class="badge">YAKINDA</span></button>
 </header>
 <main>
+<section class="panel" aria-labelledby="page-title">
 <div class="pill"><span class="s-dot" id="sdot"></span><span id="stxt">Durum kontrol ediliyor...</span></div>
-<h1>Coconutumsu</h1>
-<p class="sub">Sunucu adresini tek tıkla kopyala, oyuna bağlan veya toplulukla iletişimde kalmak için Discord sunucumuza katıl.</p>
-<div class="ip-box" onclick="copyIP()">
+<h1 id="page-title">Coconutumsu VanillaSMP Minecraft Sunucusu</h1>
+<p class="sub">Coconutumsu, birlikte hayatta kalmaya ve kendi dünyanı kurmaya odaklanan bir VanillaSMP Minecraft sunucusudur. Sunucuya katıl, topluluğumuzla tanış ve Shard sistemiyle macerana devam et.</p>
+<button type="button" class="ip-box" onclick="copyIP()" aria-label="Minecraft sunucu adresini kopyala">
 <span class="ip-txt">Coconutumsu-U1C7.aternos.me:63208</span>
 <span class="tag" id="ctag">Kopyala</span>
-</div>
+</button>
 <div class="grid">
 <a href="https://discord.gg/EYzNECqrH" target="_blank" rel="noopener" class="btn btn-dc">Discord'a Katıl</a>
-<button type="button" class="btn btn-sh" onclick="shopMsg()">Mağaza (Bakımda)</button>
+<a href="#hesap-baglama" class="btn btn-sh">Minecraft Hesabını Bağla</a>
 </div>
+</section>
+<section class="panel" aria-labelledby="about-title">
+<h2 id="about-title">Coconutumsu hakkında</h2>
+<p>Coconutumsu, Minecraft'ta VanillaSMP tarzında bir hayatta kalma deneyimi sunan bir oyuncu topluluğudur. Dünyayı keşfedebilir, kaynak toplayabilir ve kendi yapılarınızı inşa ederken diğer oyuncularla birlikte oynayabilirsiniz. Sunucuya katılmak için yukarıdaki adresi Minecraft çok oyunculu sunucu ekranına ekleyin.</p>
+</section>
+<section class="panel" aria-labelledby="shards-title">
+<h2 id="shards-title">Shard nasıl kazanılır?</h2>
+<p>Sunucumuzda AFK kalarak Shard kazanabilirsiniz. Shard'lar Coconutumsu içindeki oyun deneyiminin bir parçasıdır. Kazanım koşulları veya kullanım alanları hakkında güncel bilgi için oyun içindeki duyuruları takip edin ya da <strong>/destek</strong> komutunu kullanın.</p>
+</section>
+<section class="panel" aria-labelledby="support-title">
+<h2 id="support-title">Oyun içinden destek alın</h2>
+<p>Bir sorunuz veya yardıma ihtiyacınız mı var? Sunucudayken sohbet alanına <strong>/destek</strong> yazarak oyun içinden destek alabilirsiniz. Topluluğa katılmak ve duyuruları takip etmek için Discord sunucumuzu da ziyaret edebilirsiniz.</p>
+</section>
+<section class="panel" id="hesap-baglama" aria-labelledby="account-title">
+<h2 id="account-title">Minecraft hesabını bağlama</h2>
+<p class="notice">Minecraft hesabı doğrulama ve bağlama özelliği, sunucunun doğrulama eklentisi hazır olduğunda açılacaktır. Eklenti kurulmadan hesabınızın sahipliğini doğrulamak mümkün değildir; bu nedenle şu an için siteden hesap bağlama işlemi yapılamaz.</p>
+</section>
+<section class="panel" aria-labelledby="faq-title">
+<h2 id="faq-title">Sık sorulan sorular</h2>
+<div class="faq">
+<div class="faq-item">
+<h3>Coconutumsu sunucu türü nedir?</h3>
+<p>Coconutumsu, oyuncuların hayatta kalıp birlikte oynadığı bir VanillaSMP Minecraft sunucusudur.</p>
+</div>
+<div class="faq-item">
+<h3>Shard kazanmak için ne yapmalıyım?</h3>
+<p>Sunucuda AFK kalarak Shard kazanabilirsiniz. Güncel ayrıntılar için oyun içi duyurulara bakın veya /destek komutunu kullanın.</p>
+</div>
+<div class="faq-item">
+<h3>Sunucuda nasıl yardım alabilirim?</h3>
+<p>Minecraft oyunundayken sohbetten /destek komutunu kullanarak destek isteyebilirsiniz.</p>
+</div>
+<div class="faq-item">
+<h3>Minecraft hesabımı siteye bağlayabilir miyim?</h3>
+<p>Hesap bağlama doğrulama eklentisi hazırlandığında bu özellik açılacaktır. Şu anda hesap sahipliği doğrulanmadığı için bağlama yapılamaz.</p>
+</div>
+</div>
+</section>
 </main>
-<footer>Coconutumsu &copy; 2026 &mdash; Mojang AB ile bağlantılı değildir.</footer>
+<footer>Coconutumsu &copy; 2026 &mdash; Bu sunucu Mojang AB veya Microsoft tarafından işletilmemekte ya da desteklenmemektedir.</footer>
 <div id="toast"></div>
 <script>
 const ip = "Coconutumsu-U1C7.aternos.me:63208";
@@ -68,28 +134,27 @@ clearTimeout(t);
 t = setTimeout(() => el.classList.remove("show"), 2500);
 }
 function copyIP() {
+if (!navigator.clipboard?.writeText) {
+msg("Otomatik kopyalama kullanılamıyor. Sunucu adresini seçip kopyalayabilirsiniz.");
+return;
+}
 navigator.clipboard.writeText(ip).then(() => {
 document.getElementById("ctag").textContent = "Kopyalandı";
 msg("Sunucu IP adresi kopyalandı.");
 setTimeout(() => document.getElementById("ctag").textContent = "Kopyala", 2000);
-});
+}).catch(() => msg("Kopyalama başarısız oldu. Sunucu adresini seçip kopyalayabilirsiniz."));
 }
 function shopMsg() {
 msg("Mağaza sistemi henüz aktif değil, çok yakında açılacak.");
 }
-document.addEventListener("keydown", e => {
-if (e.key === "F12" || (e.ctrlKey && e.shiftKey && "IJCijc".includes(e.key)) || (e.ctrlKey && "UuSs".includes(e.key))) {
-e.preventDefault();
-}
-});
-fetch("https://mcsrvstat.us" + ip)
+fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(ip))
 .then(r => r.json())
 .then(d => {
 const dot = document.getElementById("sdot");
 const txt = document.getElementById("stxt");
 if (d.online) {
 dot.classList.add("on");
-txt.textContent = "Çevrimiçi — " + d.players.online + " / " + d.players.max + " Oyuncu";
+txt.textContent = "Çevrimiçi — " + (d.players?.online ?? 0) + " / " + (d.players?.max ?? "?") + " Oyuncu";
 } else {
 dot.classList.add("off");
 txt.textContent = "Sunucu şu anda çevrimdışı";
